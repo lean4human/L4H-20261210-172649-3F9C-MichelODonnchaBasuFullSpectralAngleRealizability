@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The encoding includes the empty list for n = 0, diagonal bits for loops, and isolated vertices as rows and columns without incident arcs.",
+      "clause": "finite-digraph-and-adjacency",
+      "conclusion": "Every finite vertex set can be labeled by Fin n, and the encoding supplies that graph’s full Boolean adjacency data to the common test.",
+      "definitions": "The outer List.ofFn follows the source vertices and the inner List.ofFn follows destinations, so the bit in row j and column i records j → i.",
+      "dependencies": "The encoding uses natural numbers, finite index types, Booleans and lists from Lean and Mathlib.",
+      "hypotheses": "The graph input is a finite directed edge relation. No connectivity, looplessness or spanning-cycle hypothesis is built into the encoding.",
+      "nonvacuity": "For each n the Boolean type admits the all-false pattern, and for n ≥ 1 its diagonal bits can also mark allowed loops.",
+      "quantifiers": "The correctness claim quantifies over every natural size n and every Boolean adjacency function on Fin n.",
+      "scope_and_credit": "Section 2.1 supplies the paper’s finite graph and arc convention. The source-major Boolean serialization is the portal presentation of that data.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When src equals dst the same implication tests the loop. It also handles edgeless and disconnected input without an extra condition.",
+      "clause": "permitted-real-weights",
+      "conclusion": "The implication defines precisely the compatible real matrix family, with matrix support contained in the allowed directed edge set.",
+      "definitions": "The arc goes from src to dst and enables the coefficient in row dst and column src, as in the compatibility formula in §2.1.",
+      "dependencies": "The formula uses ordinary real square matrices on Fin n. It needs no sign-pattern, stability or exact-support construction.",
+      "hypotheses": "A false adjacency bit requires a zero real coefficient. A true bit leaves the real coefficient free, including the value zero.",
+      "nonvacuity": "The zero matrix is compatible with every allowed pattern. Its availability leaves the distinct eigenvalue condition to be checked.",
+      "quantifiers": "For each tested G and admissible angle one real matrix is existentially chosen. The support condition then applies to every ordered vertex pair.",
+      "scope_and_credit": "The authors’ permissive zero-pattern definition is in §2.1 before Definition 2.1. The exact-support direction in §6 has a different weight requirement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Neither endpoint is included. For zero vertex count the endomorphism acts on the zero space, whose spectrum is empty.",
+      "clause": "unit-complex-spectrum",
+      "conclusion": "The membership in the Lean spectrum is the complex eigenvalue assertion in Definition 2.1 for a finite square matrix.",
+      "definitions": "The scalar field of the spectrum is ℂ, using entrywise coercion of the real matrix. The test point is exp of the real angle times the imaginary unit.",
+      "dependencies": "This uses complex exponentiation and Mathlib spectrum. Over the complex field, the usual finite matrix test is singularity of the shifted matrix.",
+      "hypotheses": "The compatibility condition shares the same existential matrix as the spectrum assertion. The angle is restricted to the upper half-plane in the enclosing clause.",
+      "nonvacuity": "On two vertices with both arcs and both loops, the real plane rotation through θ is compatible and has exp(iθ) in its complex spectrum.",
+      "quantifiers": "Membership for one angle is witnessed by one compatible real matrix of the given size after the angle has been specified.",
+      "scope_and_credit": "The normalized spectral-angle set is defined by Michel, O’Donncha and Basu in Definition 2.1. The ℂ subscript makes the same scalar domain explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Angles zero and π have real unit points and are excluded. A graph whose angle set is empty or a proper subset cannot satisfy the universal assertion.",
+      "clause": "full-open-interval-and-angle-order",
+      "conclusion": "For that fixed graph each angle in the upper half-plane must be attainable, giving the full-realizability property singled out in the paper.",
+      "definitions": "The strict inequalities describe the open interval in radians. Its inclusion in Θ(G) gives equality because Definition 2.1 already restricts Θ(G) to that interval.",
+      "dependencies": "Strict comparison on ℝ, Real.pi and the compatible spectrum condition suffice for the universal assertion.",
+      "hypotheses": "The spectral condition is required only when both strict real inequalities hold. The graph and its permitted edges are held fixed.",
+      "nonvacuity": "The interval contains π/2. A loopless directed 2-cycle attains that angle but does not cover the interval, as illustrated by Proposition 4.1.",
+      "quantifiers": "For a fixed graph the universal real-angle quantifier comes before the existential real-matrix quantifier. Different angles may therefore have different witnesses.",
+      "scope_and_credit": "Section 1 paragraph 3 and §2.1 after Definition 2.1 give this quantifier order. Section 6 treats simultaneous realizability as a separate direction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Radius zero is excluded from the scaling statement. For simultaneous targets, one scaling multiplies all radii by the same factor.",
+      "clause": "positive-rescaling-and-unit-radius",
+      "conclusion": "Unit-radius realizability gives all positive radii by scaling A by r, and realizability at radius r gives a unit witness by scaling A by 1/r.",
+      "definitions": "The displayed complex exponential has modulus one. A positive scalar rescales a real matrix and all of its complex eigenvalues by the same factor.",
+      "dependencies": "The scaling argument uses closure under real scalar multiplication and scalar multiplication of matrix eigenvalues, as in §2.1.",
+      "hypotheses": "The scalar is positive and nonzero, so its inverse is available, and multiplying by it preserves every forced zero entry.",
+      "nonvacuity": "At r = 1 the witness already has the needed radius. The plane-rotation example provides nonzero eigenvalues that can be positively rescaled.",
+      "quantifiers": "The radius comparison is for any one angle and any prescribed positive r. Scaling a witness depends on that radius and the chosen matrix.",
+      "scope_and_credit": "The paper proves this normalization just before Definition 2.1. The Lean definition directly fixes the normalized form rather than adding a radius parameter.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty graph is among the valid inputs. The function also has values on lists that are not square encodings, and the equivalence applies only to valid graph encodings.",
+      "clause": "uniform-computable-classifier",
+      "conclusion": "The formal answer obligation includes a computable Boolean criterion. The frozen prose additionally asks the solver to state the actual decision process.",
+      "definitions": "The classifier is a total Boolean function on lists of Boolean rows. Computable states that it admits a computation on these encoded inputs.",
+      "dependencies": "The classifier uses Mathlib’s Computable predicate on encodable finite Boolean lists. The target contains no theorem assuming the existence of a classifier.",
+      "hypotheses": "The test takes only finite Boolean adjacency data. Its correctness is required on encodings of square directed adjacency relations of all sizes.",
+      "nonvacuity": "A constant answer cannot classify both the empty graph and the fully allowed two-vertex graph, whose full-realizability values differ.",
+      "quantifiers": "The existential classifier precedes every graph size and every adjacency function, so a proof must establish existence of a single uniform computable test.",
+      "scope_and_credit": "The paper requests a characterization in terms of graph structure. A finite adjacency algorithm is the frozen presentation of the answer, with the procedure to be supplied by a solver.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The open interval excludes endpoints, and a proper finite nonempty angle set, such as that of a single loopless directed cycle of length two, requires a false answer.",
+      "clause": "classifier-correctness-both-directions",
+      "conclusion": "Acceptance implies actual coverage of the whole open interval, and actual coverage implies acceptance. Both implications are required.",
+      "definitions": "A true classifier result means that the Boolean test accepts the source-major adjacency encoding. The right side is unit-modulus full spectral-angle realizability.",
+      "dependencies": "The equivalence depends on the adjacency and spectrum definitions in the frozen target. No partial result from §4, §5 or TrureTuring is assumed.",
+      "hypotheses": "The equivalence applies on every valid graph encoding with precisely the paper’s admissible real weights. It introduces no restricted graph family.",
+      "nonvacuity": "The exact single-cycle computation and the fully allowed two-vertex graph illustrate false and true instances respectively, so one-sided guarantees cannot establish the target.",
+      "quantifiers": "Both implications must hold for the same classifier over every finite graph. The full-angle predicate contains its own universal angle quantifier.",
+      "scope_and_credit": "The necessary-and-sufficient scope answers the authors’ full-angle subquestion. Their Proposition 2.4, §4 and §5 supply decomposition, family-specific classifications and sufficient conditions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "30dc92561bb79bd23f4a855b90e5d7dba3b8e3d988f92213db1edff53f21d84e",
+  "repository": "lean4human/L4H-20261210-172649-3F9C-MichelODonnchaBasuFullSpectralAngleRealizability",
+  "reviewer_operation": "site-review-J1SibQ7jezgcXMupvF4mF_b6uhjm8pAdp5_hbCWpDn8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the complete frozen Original statement and Definitions and assumptions against the graph family in §2.1, Definition 2.1, and the repeated full-realizability question in §1 paragraph 3 and §2.1 after the definition. The clauses account for finite graph inputs, outgoing adjacency rows and incoming matrix columns, arbitrary real permitted weights, forced zero entries, complex unit spectral membership, strict angle endpoints, the matrix witness inside each angle, positive radius normalization, and a uniform computable test with two directions of correctness. The Boolean test is the frozen answer format. The full-angle subquestion is attributable to Michel, O’Donncha and Basu, with the general and exact-support scopes located separately. Sections 4 and 5 provide the stated partial coverage, and the two fixed related Lean declarations do not establish the frozen all-graph equivalence.",
+  "source_digest": "e70293fc889e434ad627bcfa7f8f178d57968fbfc9ed822dd210fb5ebb3f34b9",
+  "target_id": "proposition"
+}

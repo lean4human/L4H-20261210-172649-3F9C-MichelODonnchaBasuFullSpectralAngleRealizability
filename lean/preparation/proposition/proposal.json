@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "on the Boolean adjacency data of $G$, with rows indexed by source and columns by destination.",
+      "id": "finite-digraph-and-adjacency",
+      "lean_fragment": "def michelV1AdjacencyRows {n : ℕ} (arc : Fin n → Fin n → Bool) : List (List Bool) :=\n  List.ofFn (fun src : Fin n => List.ofFn (fun dst : Fin n => arc src dst))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An arc $j\\to i$ permits the real entry $A_{ij}$ to take any value, including zero. If $j\\to i$ is absent, $A_{ij}=0$. This convention applies to diagonal entries as well. Permitted weights may have either sign and arbitrary magnitude.",
+      "id": "permitted-real-weights",
+      "lean_fragment": "∃ A : Matrix (Fin n) (Fin n) ℝ,\n      (∀ src dst, arc src dst = false → A dst src = 0) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\Theta(G)=\\{\\theta\\in(0,\\pi):\\exists A\\in\\mathcal A(G),\\ e^{\\mathrm{i}\\theta}\\in\\sigma_{\\mathbb C}(A)\\}.",
+      "id": "unit-complex-spectrum",
+      "lean_fragment": "Complex.exp ((θ : ℂ) * Complex.I) ∈\n        spectrum ℂ (A.map (fun x => (x : ℂ)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The angle $\\theta$ ranges over the open interval $(0,\\pi)$ in radians, and the realizing matrix may depend on $\\theta$.",
+      "id": "full-open-interval-and-angle-order",
+      "lean_fragment": "∀ θ : ℝ, 0 < θ → θ < Real.pi →\n    ∃ A : Matrix (Fin n) (Fin n) ℝ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Positive rescaling of a compatible matrix allows any one realized angle to be given any prescribed radius $r>0$. The definition uses $r=1$.",
+      "id": "positive-rescaling-and-unit-radius",
+      "lean_fragment": "Complex.exp ((θ : ℂ) * Complex.I) ∈\n        spectrum ℂ (A.map (fun x => (x : ℂ)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Give an explicit graph-theoretic criterion for $\\Theta(G)=(0,\\pi)$. Supply a finite decision procedure on the Boolean adjacency data of $G$, with rows indexed by source and columns by destination.",
+      "id": "uniform-computable-classifier",
+      "lean_fragment": "∃ classify : List (List Bool) → Bool,\n    Computable classify ∧\n      ∀ (n : ℕ) (arc : Fin n → Fin n → Bool),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that it returns true if and only if every angle in $(0,\\pi)$ is attainable.",
+      "id": "classifier-correctness-both-directions",
+      "lean_fragment": "classify (michelV1AdjacencyRows arc) = true ↔ michelV1FullSpectralAngles arc",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e944c71d9555ec6323693ae1c593c279e7df2008",
+  "reading": {
+    "en": {
+      "contribution": "The target asks for a single computable test on finite Boolean adjacency data with a proof of correctness in both directions. The realizing matrix may vary with the angle.",
+      "credit": "Jonas Michel, Fearghal O’Donncha and Biswajit Basu pose the full-realizability question in arXiv:2612.12926v1. They establish the strongly connected component decomposition, exact results for structured graph families and sufficient conditions for broader families.",
+      "motivation": "A fixed directed graph restricts the entries of its compatible real matrices. The question asks which such restrictions still permit every spectral direction in the open upper half-plane.",
+      "statement": "For a finite directed graph $G$, let $\\mathcal A(G)$ be its family of compatible real matrices, and write $\\sigma_{\\mathbb C}(A)$ for the complex spectrum of $A$. Define\n$$\n\\Theta(G)=\\{\\theta\\in(0,\\pi):\\exists A\\in\\mathcal A(G),\\ e^{\\mathrm{i}\\theta}\\in\\sigma_{\\mathbb C}(A)\\}.\n$$\nGive an explicit graph-theoretic criterion for $\\Theta(G)=(0,\\pi)$. Supply a finite decision procedure on the Boolean adjacency data of $G$, with rows indexed by source and columns by destination. Prove that it returns true if and only if every angle in $(0,\\pi)$ is attainable.",
+      "title": "Which finite directed graphs realize every upper-half-plane spectral angle?"
+    },
+    "zh": {
+      "contribution": "目标要求给出一个以有限布尔邻接数据为输入的统一可计算判定，并证明它对全角可实现性既充分又必要。实现矩阵可随谱角改变。",
+      "credit": "Jonas Michel、Fearghal O’Donncha 与 Biswajit Basu 在 arXiv:2612.12926v1 中提出全谱角可达子问，并给出强连通分量归约、若干结构族的精确分类及适用于更广图类的充分条件。",
+      "motivation": "固定有向图规定了实矩阵中哪些位置允许取任意权重。问题询问哪些图能在这些零约束下实现上半平面的每个谱角。",
+      "statement": "对有限有向图 $G$，记 $\\mathcal A(G)$ 为与它相容的实矩阵族，$\\sigma_{\\mathbb C}(A)$ 为 $A$ 的复谱。定义\n$$\n\\Theta(G)=\\{\\theta\\in(0,\\pi):\\exists A\\in\\mathcal A(G),\\ e^{\\mathrm{i}\\theta}\\in\\sigma_{\\mathbb C}(A)\\}.\n$$\n给出判定 $\\Theta(G)=(0,\\pi)$ 的明确图论充要条件。请给出一个以 $G$ 的布尔邻接数据为输入的有限判定过程，其中行表示源点、列表示终点。证明该过程返回真当且仅当 $(0,\\pi)$ 中的每个角均可实现。",
+      "title": "哪些有限有向图能实现上半平面的全部谱角？"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-172649-3F9C-MichelODonnchaBasuFullSpectralAngleRealizability",
+  "review_scope": {
+    "boundary_cases": "Strict inequalities exclude zero and π. Loops use the diagonal support rule. Fin 0 has no non-real eigenvalue, so its graph must be rejected by a correct classifier.",
+    "correspondence": {
+      "conclusion": "There exists a uniform computable Boolean function whose true result is equivalent to full spectral-angle realizability for every finite directed graph.",
+      "correspondence": "Definition 2.1 defines a subset of the open interval. Its equality with the full interval is equivalent to a compatible matrix witnessing the specified unit eigenvalue for each admissible angle.",
+      "definitions": "A finite directed graph has vertices indexed by Fin n. The bit arc src dst permits A dst src, and the complex spectrum is taken after entrywise complexification.",
+      "hypotheses": "The domain includes disconnected graphs and permits loops. Missing arcs force zero coefficients, permitted coefficients are arbitrary real values, and the target angle lies strictly between zero and π.",
+      "reviewer": "site-review-J1SibQ7jezgcXMupvF4mF_b6uhjm8pAdp5_hbCWpDn8",
+      "scope": "The adopted answer format is a computable criterion on adjacency data with a stated procedure. The source poses a structural characterization and sets no specific complexity bound or graph invariant.",
+      "source_statement": "The question is stated in §1 paragraph 3 and §2.1 after Definition 2.1 of arXiv:2612.12926v1. The frozen README explicitly requests a finite Boolean-adjacency procedure with both directions of correctness."
+    },
+    "dependencies": "The frozen statement imports Mathlib for finite matrices, the complex spectrum and computability. The literature results are background and introduce no assumptions into the Lean target.",
+    "domains": "The Lean variables range over all finite Boolean directed patterns, real entries and angles, and complex spectral values of the real matrices after scalar extension.",
+    "nonvacuity": "The complete two-vertex pattern with loops admits plane rotations through every admissible angle. The single loopless directed 2-cycle has only the angle π/2 by Proposition 4.1.",
+    "preparer": "site-publication-e944c71d9555ec6323693ae1c593c279e7df2008",
+    "reviewer": "site-review-J1SibQ7jezgcXMupvF4mF_b6uhjm8pAdp5_hbCWpDn8",
+    "source_sha256": "e70293fc889e434ad627bcfa7f8f178d57968fbfc9ed822dd210fb5ebb3f34b9",
+    "target_digest": "938c359700a5541df128b3fe065f3b0fa10f11331a18b9f56629bcf27c4c05ee"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jonas Michel",
+      "Fearghal O’Donncha",
+      "Biswajit Basu"
+    ],
+    "locator": "arXiv:2612.12926v1, §1 paragraph 3 and §2.1 following Definition 2.1. The explicit subquestion asks when the attainable spectral-angle set is the entire interval (0, π).",
+    "path": "README.md",
+    "prior_credit": "Michel, O’Donncha and Basu pose the full-angle subquestion and prove the strongly connected component decomposition, exact classifications for the structured families of §4, and sufficient conditions in §5. The general graph-theoretic equivalence is left open in the cited version.",
+    "revision": "e944c71d9555ec6323693ae1c593c279e7df2008",
+    "sha256": "e70293fc889e434ad627bcfa7f8f178d57968fbfc9ed822dd210fb5ebb3f34b9"
+  },
+  "source_digest": "e70293fc889e434ad627bcfa7f8f178d57968fbfc9ed822dd210fb5ebb3f34b9",
+  "sources": {
+    "README.md": {
+      "sha256": "e70293fc889e434ad627bcfa7f8f178d57968fbfc9ed822dd210fb5ebb3f34b9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Encode the directed graph with one Boolean row for each source vertex. -/\ndef michelV1AdjacencyRows {n : ℕ} (arc : Fin n → Fin n → Bool) : List (List Bool) :=\n  List.ofFn (fun src : Fin n => List.ofFn (fun dst : Fin n => arc src dst))\n\n/-- Each upper-half-plane angle is realized at unit modulus by a compatible matrix. -/\ndef michelV1FullSpectralAngles {n : ℕ} (arc : Fin n → Fin n → Bool) : Prop :=\n  ∀ θ : ℝ, 0 < θ → θ < Real.pi →\n    ∃ A : Matrix (Fin n) (Fin n) ℝ,\n      (∀ src dst, arc src dst = false → A dst src = 0) ∧\n      Complex.exp ((θ : ℂ) * Complex.I) ∈\n        spectrum ℂ (A.map (fun x => (x : ℂ)))\n\n/-- Classify full spectral-angle realizability by a computable test on adjacency data. -/\ndef wishpool_target_prop : Prop :=\n  ∃ classify : List (List Bool) → Bool,\n    Computable classify ∧\n      ∀ (n : ℕ) (arc : Fin n → Fin n → Bool),\n        classify (michelV1AdjacencyRows arc) = true ↔ michelV1FullSpectralAngles arc\n",
+    "state": "preparing",
+    "target_digest": "938c359700a5541df128b3fe065f3b0fa10f11331a18b9f56629bcf27c4c05ee"
+  },
+  "target_id": "proposition"
+}
