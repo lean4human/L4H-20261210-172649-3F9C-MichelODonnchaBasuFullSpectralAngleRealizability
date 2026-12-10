@@ -24,6 +24,30 @@
           "value": "确定哪些有向图规定的零模式在边权可取任意实数时能够实现上半平面的每个谱方向。"
         }
       },
+      "review": {
+        "boundary_cases": "Strict inequalities exclude zero and π. Loops use the diagonal support rule. Fin 0 has no non-real eigenvalue, so its graph must be rejected by a correct classifier.",
+        "correspondence": {
+          "conclusion": "There exists a uniform computable Boolean function whose true result is equivalent to full spectral-angle realizability for every finite directed graph.",
+          "correspondence": "Definition 2.1 defines a subset of the open interval. Its equality with the full interval is equivalent to a compatible matrix witnessing the specified unit eigenvalue for each admissible angle.",
+          "definitions": "A finite directed graph has vertices indexed by Fin n. The bit arc src dst permits A dst src, and the complex spectrum is taken after entrywise complexification.",
+          "hypotheses": "The domain includes disconnected graphs and permits loops. Missing arcs force zero coefficients, permitted coefficients are arbitrary real values, and the target angle lies strictly between zero and π.",
+          "reviewer": "site-review-J1SibQ7jezgcXMupvF4mF_b6uhjm8pAdp5_hbCWpDn8",
+          "scope": "The adopted answer format is a computable criterion on adjacency data with a stated procedure. The source poses a structural characterization and sets no specific complexity bound or graph invariant.",
+          "source_statement": "The question is stated in §1 paragraph 3 and §2.1 after Definition 2.1 of arXiv:2612.12926v1. The frozen README explicitly requests a finite Boolean-adjacency procedure with both directions of correctness."
+        },
+        "dependencies": "The frozen statement imports Mathlib for finite matrices, the complex spectrum and computability. The literature results are background and introduce no assumptions into the Lean target.",
+        "domains": "The Lean variables range over all finite Boolean directed patterns, real entries and angles, and complex spectral values of the real matrices after scalar extension.",
+        "evidence": {
+          "audit_sha256": "b7ac6aa45eaa80e47312b0338466ca0cdcbdc3ea8e8fd8c33ae46954efba48f1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "30dc92561bb79bd23f4a855b90e5d7dba3b8e3d988f92213db1edff53f21d84e"
+        },
+        "nonvacuity": "The complete two-vertex pattern with loops admits plane rotations through every admissible angle. The single loopless directed 2-cycle has only the angle π/2 by Proposition 4.1.",
+        "preparer": "site-publication-e944c71d9555ec6323693ae1c593c279e7df2008",
+        "reviewer": "site-review-J1SibQ7jezgcXMupvF4mF_b6uhjm8pAdp5_hbCWpDn8",
+        "source_sha256": "e70293fc889e434ad627bcfa7f8f178d57968fbfc9ed822dd210fb5ebb3f34b9",
+        "target_digest": "938c359700a5541df128b3fe065f3b0fa10f11331a18b9f56629bcf27c4c05ee"
+      },
       "source": {
         "authors": [
           "Jonas Michel",
@@ -36,7 +60,7 @@
         "revision": "e944c71d9555ec6323693ae1c593c279e7df2008",
         "sha256": "e70293fc889e434ad627bcfa7f8f178d57968fbfc9ed822dd210fb5ebb3f34b9"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "938c359700a5541df128b3fe065f3b0fa10f11331a18b9f56629bcf27c4c05ee"
     }
   }
