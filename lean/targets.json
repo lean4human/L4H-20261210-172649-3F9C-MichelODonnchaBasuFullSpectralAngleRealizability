@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-172649-3F9C-MichelODonnchaBasuFullSpectralAngleRealizability",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a finite directed graph $G$, let $\\mathcal A(G)$ be its family of compatible real matrices, and write $\\sigma_{\\mathbb C}(A)$ for the complex spectrum of $A$. Define\n$$\n\\Theta(G)=\\{\\theta\\in(0,\\pi):\\exists A\\in\\mathcal A(G),\\ e^{\\mathrm{i}\\theta}\\in\\sigma_{\\mathbb C}(A)\\}.\n$$\nGive an explicit graph-theoretic criterion for $\\Theta(G)=(0,\\pi)$. Supply a finite decision procedure on the Boolean adjacency data of $G$, with rows indexed by source and columns by destination. Prove that it returns true if and only if every angle in $(0,\\pi)$ is attainable.",
+          "title": "Which finite directed graphs realize every upper-half-plane spectral angle?",
+          "value": "Identifies which directed zero patterns permit every oscillatory spectral direction under arbitrary real edge weights."
+        },
+        "zh": {
+          "statement": "对有限有向图 $G$，记 $\\mathcal A(G)$ 为与它相容的实矩阵族，$\\sigma_{\\mathbb C}(A)$ 为 $A$ 的复谱。定义\n$$\n\\Theta(G)=\\{\\theta\\in(0,\\pi):\\exists A\\in\\mathcal A(G),\\ e^{\\mathrm{i}\\theta}\\in\\sigma_{\\mathbb C}(A)\\}.\n$$\n给出判定 $\\Theta(G)=(0,\\pi)$ 的明确图论充要条件。请给出一个以 $G$ 的布尔邻接数据为输入的有限判定过程，其中行表示源点、列表示终点。证明该过程返回真当且仅当 $(0,\\pi)$ 中的每个角均可实现。",
+          "title": "哪些有限有向图能实现上半平面的全部谱角？",
+          "value": "确定哪些有向图规定的零模式在边权可取任意实数时能够实现上半平面的每个谱方向。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jonas Michel",
+          "Fearghal O’Donncha",
+          "Biswajit Basu"
+        ],
+        "locator": "arXiv:2612.12926v1, §1 paragraph 3 and §2.1 following Definition 2.1. The explicit subquestion asks when the attainable spectral-angle set is the entire interval (0, π).",
+        "path": "README.md",
+        "prior_credit": "Michel, O’Donncha and Basu pose the full-angle subquestion and prove the strongly connected component decomposition, exact classifications for the structured families of §4, and sufficient conditions in §5. The general graph-theoretic equivalence is left open in the cited version.",
+        "revision": "e944c71d9555ec6323693ae1c593c279e7df2008",
+        "sha256": "e70293fc889e434ad627bcfa7f8f178d57968fbfc9ed822dd210fb5ebb3f34b9"
+      },
+      "state": "preparing",
+      "target_digest": "938c359700a5541df128b3fe065f3b0fa10f11331a18b9f56629bcf27c4c05ee"
+    }
+  }
 }
